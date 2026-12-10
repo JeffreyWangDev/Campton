@@ -1,3 +1,5 @@
+"""Remove the specified seller from the SQLite database."""
+
 import sqlite3 as sl
 
 

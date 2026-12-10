@@ -1,3 +1,5 @@
+"""Print payout totals from the old SQLite database."""
+
 import sqlite3 as sl
 
 sqlite = sl.connect('old.db')
@@ -15,10 +17,8 @@ print("Total unclaimed items: ", len(a))
 sellers = {}
 
 for i in a:
-    try:
-        sellers[i[1]] +=1
-    except:
-        sellers[i[1]] = 1
+    seller_id = i[1]
+    sellers[seller_id] = sellers.get(seller_id, 0) + 1
 
 
 b = cursor.execute('SELECT * FROM items WHERE itemstatus = 2').fetchall()
